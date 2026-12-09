@@ -17,7 +17,7 @@ The editor chooses. If their request does not already say which, ask in your fir
 | Sound | sound effects only | voice-over and sound effects |
 | Ratio | 16:9, 9:16 or both (ask; upright footage: 9:16 only) | 9:16 |
 | `edit-map.json` | `"output": "footage"` | no `output` key |
-| Delivered | `render/footage-*.mp4`, `render/panduan-footage.md` | `render/final.mp4` |
+| Delivered | `render/footage-*.mp4`, `render/footage-guide.md` | `render/final.mp4` |
 
 Footage skips the script and voice steps and needs no key. Still write `narration` and captions in the edit map: captions are not drawn, and `narration` becomes the suggested lines in the guide. One project can make both outputs; `build --footage` or `build --final` overrides the edit map.
 

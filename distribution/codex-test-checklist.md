@@ -2,7 +2,7 @@
 
 Isi sambil mencoba di aplikasi ChatGPT desktop (mode Codex).
 
-1. Ekstrak zip, buka foldernya, tulis `Pasang skill ini sesuai BACA-DULU.md`.
+1. Ekstrak zip, buka foldernya, tulis `Pasang skill ini sesuai README.md`.
    - [ ] Berakhir `SIAP`. Berapa kali diminta izin: ___
 2. Buka `DecodeTheGame`, taruh klip di `footage/`, minta footage taktik 16:9.
    - [ ] Skill terpakai tanpa disebut namanya

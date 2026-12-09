@@ -33,4 +33,4 @@ Frame wide enough to keep both ends of the relationship in view (the passer and 
 
 One focus at a time. Captions are short: two lines, about four words each, the key word marked with `*`.
 
-The visual vocabulary of the reference channel is in [ruang-taktik-reel.md](ruang-taktik-reel.md).
+The visual vocabulary of the reference channel is in [reference-reel-study.md](reference-reel-study.md).

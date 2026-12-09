@@ -12,7 +12,7 @@ KEY = "OMNIROUTE_API_KEY"
 def entries(root):
     """(file, path inside the zip): only what is listed here can ever ship."""
     given = root / "distribution"
-    listed = [(given / name, name) for name in ("install.py", "BACA-DULU.md")]
+    listed = [(given / name, name) for name in ("install.py", "README.md")]
     for folder, inside in ((given / "workspace", "workspace"),
                            (root / ".agents" / "skills" / NAME, f"skill/{NAME}")):
         listed += [(file, f"{inside}/{file.relative_to(folder).as_posix()}")

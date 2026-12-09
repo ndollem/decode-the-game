@@ -23,16 +23,19 @@ Skill untuk agen (Claude Code, Codex) yang membuat **footage taktik bergrafis** 
    ```
 
 2. Ekstrak zip dari `decode-the-game/dist/` ke folder lain.
-3. Buka folder hasil ekstrak di aplikasi, lalu tulis: `Pasang skill ini sesuai BACA-DULU.md`.
+3. Buka folder hasil ekstrak di aplikasi, lalu tulis: `Pasang skill ini sesuai README.md`.
 
-Langkah lengkap untuk editor ada di [distribution/BACA-DULU.md](distribution/BACA-DULU.md).
+Panduan lengkap untuk pengguna (memasang, memakai, mengatasi masalah) ada di [distribution/README.md](distribution/README.md).
 
 ## Isi repo
 
 | Folder | Isi |
 |---|---|
 | `.agents/skills/football-tactics-motion/` | skill: instruksi (`SKILL.md`), skrip, aset, dan tes |
-| `distribution/` | installer, pembuat zip, dan folder kerja bawaan untuk editor |
+| `distribution/README.md` | panduan pengguna, ikut di dalam zip |
+| `distribution/install.py`, `package.py` | installer dan pembuat zip |
+| `distribution/workspace/` | isi awal folder kerja pengguna |
+| `distribution/codex-test-checklist.md` | lembar uji untuk Codex |
 
 ## Mengubah skill
 

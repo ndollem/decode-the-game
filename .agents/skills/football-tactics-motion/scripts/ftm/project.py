@@ -68,4 +68,4 @@ def _footage_stage(folder, edit_file, timing):
         return "render", "build <project> --draft, look at it, then build <project>"
     if _outdated(folder / "render" / "report.md", made[-1]):
         return "periksa", "verify <project>"
-    return "selesai", "give the user render/footage-*.mp4 and render/panduan-footage.md"
+    return "selesai", "give the user render/footage-*.mp4 and render/footage-guide.md"

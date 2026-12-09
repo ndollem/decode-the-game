@@ -17,7 +17,7 @@ def fake_root(tmp_path):
     given = tmp_path / "distribution"
     (given / "workspace" / "projects").mkdir(parents=True)
     (given / "workspace" / "projects" / "channel.md").write_text("c")
-    for name in ("install.py", "BACA-DULU.md"):
+    for name in ("install.py", "README.md"):
         (given / name).write_text("x")
     (tmp_path / ".env").write_text("OMNIROUTE_API_KEY=sk-rahasia-999\n")
     return tmp_path, skill
@@ -30,7 +30,7 @@ def test_only_the_listed_things_are_packed(tmp_path):
     names = zipfile.ZipFile(made).namelist()
     top = "decode-the-game-skill-9.9.9/"
     assert sorted(names) == sorted(top + n for n in (
-        "install.py", "BACA-DULU.md", "workspace/projects/channel.md",
+        "install.py", "README.md", "workspace/projects/channel.md",
         "skill/football-tactics-motion/VERSION", "skill/football-tactics-motion/scripts/run.py"))
 
 
@@ -57,7 +57,7 @@ def test_a_key_inside_any_file_stops_the_build_without_showing_it(tmp_path, env)
 def test_the_real_workspace_packs(tmp_path):
     made = package.build(WORKSPACE, tmp_path, env={})
     names = [n.split("/", 1)[1] for n in zipfile.ZipFile(made).namelist()]
-    for wanted in ("BACA-DULU.md", "install.py", "workspace/form-brief.md",
+    for wanted in ("README.md", "install.py", "workspace/brief-template.md",
                    "workspace/projects/channel.md", "skill/football-tactics-motion/SKILL.md",
                    "skill/football-tactics-motion/scripts/doctor.py"):
         assert wanted in names, wanted
@@ -66,6 +66,6 @@ def test_the_real_workspace_packs(tmp_path):
 
 def test_the_editor_form_is_the_skill_form():
     skill = WORKSPACE / ".agents" / "skills" / "football-tactics-motion"
-    assert (WORKSPACE / "distribution" / "workspace" / "form-brief.md").read_text(
+    assert (WORKSPACE / "distribution" / "workspace" / "brief-template.md").read_text(
         encoding="utf-8") == (skill / "assets" / "templates" / "brief.md").read_text(
         encoding="utf-8")

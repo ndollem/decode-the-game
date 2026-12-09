@@ -82,7 +82,7 @@ def test_footage_needs_neither_script_nor_voice(tmp_path):
     assert project.stage(folder)[0] == "periksa"
     (folder / "render" / "report.md").write_text("x")
     name, todo = project.stage(folder)
-    assert name == "selesai" and "panduan-footage.md" in todo
+    assert name == "selesai" and "footage-guide.md" in todo
 
 
 SKILL = Path(__file__).resolve().parents[1]

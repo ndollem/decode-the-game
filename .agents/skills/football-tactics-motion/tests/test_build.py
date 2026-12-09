@@ -149,7 +149,7 @@ def test_footage_comes_with_a_guide_for_the_editor(tmp_path):
     beats = edit_of(project)["beats"]
     edit_of(project, beats=[{**beats[0], "narration": "Lihat pemain ini."}])
     made_by(project, "--footage")
-    guide = (project / "render" / "panduan-footage.md").read_text(encoding="utf-8")
+    guide = (project / "render" / "footage-guide.md").read_text(encoding="utf-8")
     assert "| 0.0-2.0 | uji | Lihat pemain ini. |" in guide
     assert "rasio" not in guide and "9:16" not in guide   # one guide serves both ratios
     assert "Suara asli pertandingan tidak ikut" in guide and "kredit" in guide

@@ -290,7 +290,7 @@ def main(argv=None):
     render_layers(project, edit, data, plan, items, resolver, cams, view, out)
     write_composition(made, out)
     if footage:
-        guide.write(project / "render" / "panduan-footage.md", edit["beats"], plan)
+        guide.write(project / "render" / "footage-guide.md", edit["beats"], plan)
     print(f"built {out}: {plan['duration']:.1f} s, {len(items)} effects")
     if args.no_render:
         return

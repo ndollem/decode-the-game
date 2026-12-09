@@ -57,13 +57,13 @@ def test_the_workspace_and_key_file_are_never_overwritten(tmp_path):
     given = tmp_path / "zip" / "workspace"
     (given / "projects").mkdir(parents=True)
     (given / "projects" / "channel.md").write_text("bawaan")
-    (given / "form-brief.md").write_text("form")
+    (given / "brief-template.md").write_text("form")
     target = tmp_path / "DecodeTheGame"
     (target / "projects").mkdir(parents=True)
     (target / "projects" / "channel.md").write_text("punya editor")
     install.workspace(given, target)
     assert (target / "projects" / "channel.md").read_text() == "punya editor"
-    assert (target / "form-brief.md").read_text() == "form" and (target / "footage").is_dir()
+    assert (target / "brief-template.md").read_text() == "form" and (target / "footage").is_dir()
 
     key = tmp_path / "ftm" / ".env"
     install.key_file(key)
