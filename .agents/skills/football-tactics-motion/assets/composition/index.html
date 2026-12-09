@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+ @font-face { font-family: 'FTM'; font-weight: 700; src: url('fonts/BarlowCondensed-Bold.ttf'); }
+ @font-face { font-family: 'FTM'; font-weight: 800; src: url('fonts/BarlowCondensed-ExtraBold.ttf'); }
+ @font-face { font-family: 'FTM'; font-weight: 900; font-style: italic; src: url('fonts/BarlowCondensed-BlackItalic.ttf'); }
+ body { margin: 0; }
+ #root { position: relative; width: __WIDTH__px; height: __CANVAS__px; overflow: hidden; background: #070b12; }
+ video { position: absolute; left: 0; top: __TOP__px; width: __WIDTH__px; height: __HEIGHT__px; }
+ canvas { position: absolute; left: 0; top: 0; width: __WIDTH__px; height: __CANVAS__px; }
+ #footage { z-index: 0; } #ground { z-index: 1; } #players { z-index: 2; }
+ #light { z-index: 3; mix-blend-mode: screen; } #top { z-index: 4; }
+</style></head>
+<body>
+<main id="root" data-composition-id="reel" data-start="0" data-duration="__DURATION__" data-width="__WIDTH__" data-height="__CANVAS__">
+  <video id="footage" src="footage.mp4" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="0" muted playsinline></video>
+  <canvas id="ground" width="__WIDTH__" height="__CANVAS__"></canvas>
+  <video id="players" src="cutout.webm" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1" muted playsinline></video>
+  <canvas id="light" width="__WIDTH__" height="__CANVAS__"></canvas>
+  <canvas id="top" width="__WIDTH__" height="__CANVAS__"></canvas>
+</main>
+<script src="effects.js"></script>
+<script>
+ const SCENE = __SCENE__;
+ const layers = Object.fromEntries(['ground', 'light', 'top']
+   .map(id => [id, document.getElementById(id).getContext('2d')]));
+ let current = 0;
+ const paint = () => FTM.draw(layers, SCENE, Math.round(current));
+ // GSAP writes this property on every seek, which redraws the canvases.
+ const clock = { set frame(v) { current = v; paint(); }, get frame() { return current; } };
+ const timeline = gsap.timeline({ paused: true });
+ timeline.to(clock, { frame: SCENE.frames.length, duration: __DURATION__, ease: 'none' }, 0);
+ paint();
+ Promise.all(['700 40px FTM', '800 40px FTM', 'italic 900 40px FTM']
+   .map(face => document.fonts.load(face))).then(paint);
+ window.__timelines = window.__timelines || {};
+ window.__timelines.reel = timeline;
+</script>
+</body></html>

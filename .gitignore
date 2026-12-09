@@ -1,0 +1,24 @@
+# kunci
+.env
+.env.*
+
+# footage dan hasil: hak siar milik pihak lain
+raw-footage/
+projects/
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+
+# model, zip, cache
+*.pth
+*.zip
+dist/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# dokumen kerja lokal (arsip berisi cuplikan siaran)
+docs/
