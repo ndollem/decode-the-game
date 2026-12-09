@@ -3,8 +3,8 @@
 .env.*
 
 # footage dan hasil: hak siar milik pihak lain
-raw-footage/
-projects/
+/raw-footage/
+/projects/
 *.mp4
 *.mov
 *.webm
@@ -15,10 +15,10 @@ projects/
 # model, zip, cache
 *.pth
 *.zip
-dist/
+/dist/
 __pycache__/
 .pytest_cache/
 .DS_Store
 
 # dokumen kerja lokal (arsip berisi cuplikan siaran)
-docs/
+/docs/
