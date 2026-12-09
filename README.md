@@ -27,6 +27,8 @@ Skill untuk agen (Claude Code, Codex) yang membuat **footage taktik bergrafis** 
 
 Panduan lengkap untuk pengguna (memasang, memakai, mengatasi masalah) ada di [distribution/README.md](distribution/README.md).
 
+Riwayat versi: [CHANGELOG.md](.agents/skills/football-tactics-motion/CHANGELOG.md).
+
 ## Isi repo
 
 | Folder | Isi |
